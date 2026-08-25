@@ -941,6 +941,222 @@ body {
 .photo-grid img { cursor: pointer; }
 .photo-grid img:hover { filter: saturate(2) hue-rotate(30deg); }
 
+/* =============================================================
+   SCROLL-GEMMEN — chique effecten, verpest tot huisstijl.
+   ============================================================= */
+
+/* ---- GEM 1: stroke-fill wipe ---- */
+.sfs {
+  position: relative;
+  background: #0a0020;
+  font-family: "Comic Sans MS", "Comic Sans", cursive;
+}
+.sfs-pin { position: relative; height: 350vh; }
+.sfs-stage {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  height: 100vh;
+  padding-inline: 5vw;
+  background:
+    repeating-conic-gradient(#0a0020 0% 25%, #17003a 0% 50%) 0 0 / 80px 80px;
+}
+.sfs-statement {
+  margin: 0;
+  font-weight: 900;
+  font-size: clamp(1.9rem, 10.2vw, 11rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  will-change: transform;
+}
+.sfs-line {
+  position: relative;
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+}
+.sfs-outline {
+  position: absolute;
+  inset: 0;
+  color: rgba(0, 255, 255, 0.16);
+}
+@supports (-webkit-text-stroke: 1px black) {
+  .sfs-outline {
+    color: transparent;
+    -webkit-text-stroke: 2px #00ffff;
+    animation: blink 0.7s steps(1) infinite;
+  }
+}
+.sfs-fill {
+  position: relative;
+  display: block;
+  will-change: clip-path;
+  background: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #ff00ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+.sfs-fill em {
+  font-style: normal;
+  color: #ff00ff;
+  -webkit-text-fill-color: #ff00ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sfs-pin { height: auto !important; }
+}
+
+/* ---- GEM 2: rolodex-trommel ---- */
+.rlx-root {
+  background: #1a0000;
+  color: #00ff00;
+  font-family: "Comic Sans MS", cursive;
+}
+.rlx-track { height: 680vh; }
+.rlx-stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 1100px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.3) 0 3px, transparent 3px 6px),
+    #1a0000;
+}
+.rlx-reel {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+}
+.rlx-line {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.rlx-face {
+  display: block;
+  font-weight: 900;
+  font-size: clamp(2.75rem, 8vw, 8.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transform-origin: 50% 50% -1.35em;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  color: #ffff00;
+  text-shadow: 0 0 12px #ff9900, 4px 4px 0 #ff0000;
+}
+.rlx-face-hidden { visibility: hidden; }
+.rlx-dot { color: #ff00ff; }
+.rlx-index {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 2.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  color: #00ff00;
+}
+.rlx-count { display: inline-block; will-change: transform, opacity; }
+.rlx-total { opacity: 0.4; }
+@media (prefers-reduced-motion: reduce) {
+  .rlx-track { height: auto !important; }
+  .rlx-stage {
+    height: auto !important; min-height: 100vh !important;
+    overflow: visible !important; perspective: none !important;
+    display: grid !important; place-items: center !important; padding: 16vh 4vw !important;
+  }
+  .rlx-reel { position: static !important; display: grid !important; justify-items: center !important; row-gap: 0.35em !important; }
+  .rlx-line { position: static !important; display: block !important; }
+  .rlx-face { transform: none !important; will-change: auto !important; }
+  .rlx-face-hidden { visibility: visible !important; }
+  .rlx-index { display: none !important; }
+}
+
+/* ---- GEM 3: spotlight-index ---- */
+.spi {
+  position: relative;
+  overflow: clip;
+  background: #001a1a;
+  color: #00ff00;
+  padding: 42vh 0 46vh;
+  font-family: "Comic Sans MS", cursive;
+}
+.spi-list { list-style: none; margin: 0; padding: 0 clamp(20px, 4vw, 64px); }
+.spi-item {
+  width: fit-content;
+  font-weight: 900;
+  font-size: clamp(30px, 5.2vw, 84px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  opacity: 0.3;
+  transition: opacity 0.35s ease;
+  will-change: transform;
+  color: #00ffff;
+  text-shadow: 3px 3px 0 #ff00ff;
+}
+.spi-item.spi-active {
+  opacity: 1;
+  color: #ffff00;
+  text-shadow: 0 0 10px #ff9900, 3px 3px 0 #ff0000;
+}
+.spi-media {
+  position: fixed;
+  left: clamp(20px, 4vw, 64px);
+  top: 50%;
+  translate: 0 -50%;
+  margin: 0;
+  width: clamp(190px, 21vw, 340px);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+  z-index: 5;
+}
+.spi-media.spi-on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.spi-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: #000;
+  border: 6px ridge #ff00ff;
+  box-shadow: 0 0 30px #00ffff;
+}
+.spi-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+.spi-counter {
+  margin-top: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: #ffff00;
+}
+@media (max-width: 768px) {
+  .spi-list { padding: 0 16px; }
+  .spi-item { font-size: 7.4vw; line-height: 1.15; white-space: normal; max-width: 56vw; padding: 1vw 0; }
+  .spi-media { left: 16px; width: 32vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spi-item, .spi-media { transition-duration: 0.001ms !important; }
+}
+
 /* ------------- cursor trail ------------- */
 .trail-particle {
   position: fixed;
