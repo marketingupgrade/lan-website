@@ -217,9 +217,12 @@ $("btn-wisdom").addEventListener("click", () => {
 function renderPhotos() {
   const grid = $("photo-grid");
   if (typeof PHOTOS !== "undefined" && PHOTOS.length > 0) {
+    // Het rooster toont lichte thumbnails (640px); DE MONTAGE gebruikt de
+    // originelen op ware grootte, maar die laden pas als het rad draait.
+    const thumb = (src) => src.replace("assets/images/", "assets/images/thumbs/");
     grid.innerHTML = PHOTOS.map(
       (src, i) =>
-        `<img src="${src}" alt="Bewijsmateriaal van een vorige LAN" loading="lazy" data-idx="${i}" title="klik voor DE MONTAGE">`
+        `<img src="${thumb(src)}" alt="Bewijsmateriaal van een vorige LAN" loading="lazy" decoding="async" data-idx="${i}" title="klik voor DE MONTAGE">`
     ).join("");
     grid.querySelectorAll("img").forEach((img) =>
       img.addEventListener("click", () => startMontage(parseInt(img.dataset.idx, 10)))
@@ -807,6 +810,44 @@ $("mt-close").addEventListener("click", () => {
   box.style.right = box.style.right === "auto" ? "12px" : "auto";
   box.style.left = box.style.right === "auto" ? "12px" : "auto";
   blip(60);
+});
+
+// ---------------------------------------------------------------- taalkiezer
+// Vier talen. Allemaal Nederlands. De keuze verandert niets, behalve je hoop.
+const TAAL_NOTES = {
+  nl: "",
+  nl2: "taal ingesteld op Vlaams. (identiek, maar gezelliger)",
+  nl3: "Duits geladen... het is gewoon Nederlands. sorry.",
+  nl4: "premium Nederlands ontgrendeld! (exact hetzelfde Nederlands)",
+};
+$("taal-picker").addEventListener("change", (e) => {
+  $("taal-note").textContent = TAAL_NOTES[e.target.value] || "";
+  blip(500);
+});
+
+// ---------------------------------------------------------------- professionele modus
+let proOn = false;
+$("pro-toggle").addEventListener("click", () => {
+  proOn = !proOn;
+  document.body.classList.toggle("pro-mode", proOn);
+  $("pro-toggle").innerHTML = `💼 PROFESSIONELE<br>MODUS: ${proOn ? "AAN" : "UIT"}`;
+  blip(proOn ? 220 : 440);
+});
+
+// ---------------------------------------------------------------- nieuwsbrief (zelfverwijzend)
+$("newsletter-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const email = $("newsletter-email").value.trim();
+  const res = $("newsletter-result");
+  if (!email || !email.includes("@")) {
+    res.textContent = "❌ dat is geen e-mailadres. of wel? we controleren het niet.";
+    return;
+  }
+  res.innerHTML = `✅ bedankt! je ontvangt nu updates over de countdown die <b>hierboven al staat</b>. eerste update: er zijn <b id="nl-days"></b> dagen te gaan. (dit was de update)`;
+  const d = document.getElementById("nl-days");
+  if (d) d.textContent = $("cd-days").textContent;
+  $("newsletter-email").value = "";
+  blip(800);
 });
 
 // ---------------------------------------------------------------- konami code

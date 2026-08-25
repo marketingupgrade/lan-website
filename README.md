@@ -26,7 +26,19 @@ Features:
 - 🎮 Spellen-stemmen via het **Rad van Bestuur** (kandidaten in `js/config.js`
   → `GAMES`): je stem gaat naar het spel waar het rad op landt, niet waar je
   op klikte. Tellingen in localStorage, weergegeven in Romeinse cijfers.
+- 🌍 Taalkiezer: Nederlands / Vlaams / Duits / Nederlands (premium) — allemaal identiek
+- 💼 Professionele modus: inverteert de hele site tot iets "zakelijks" (= erger)
+- 📬 Nieuwsbrief die je inschrijft voor de countdown die je al ziet
 - 🍪 Cookie banner met dubbele ontkenningen (verkeerde knop = banner op z'n kop)
+
+## Snel én verschrikkelijk
+
+Bewust lelijk, maar technisch licht. Foto's staan in twee maten:
+`assets/images/` (origineel, alleen voor de fullscreen-montage, laadt op aanvraag)
+en `assets/images/thumbs/` (640px, voor het rooster en de spotlight-index).
+Daardoor is de initiële beeld-payload ~1 MB i.p.v. ~7 MB. Alle scripts laden
+met `defer`, foto's met `loading="lazy"`, en er is een `preconnect` naar Spotify.
+Regenereer de thumbnails met sharp: `resize(640) → jpeg(q72, mozjpeg)`.
 - 🚨 Popup-advertentie waarvan de sluitknop je cursor ontwijkt (2x, daarna genade)
 - ↑↑↓↓←→←→BA Konami code
 - 🎬 GSAP-misère (`js/gsap-misery.js`, GSAP lokaal gevendored in `js/vendor/`):

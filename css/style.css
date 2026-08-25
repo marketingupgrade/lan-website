@@ -228,6 +228,41 @@ body {
 .badge-1 { background: #ff0000; color: #fff; }
 .badge-2 { background: #ffff00; color: #000; transform: rotate(5deg); }
 
+/* ------------- taalkiezer + professionele modus ------------- */
+.taal-box {
+  margin: 12px 0;
+  padding: 6px;
+  border: 2px groove #ffff00;
+  background: #000;
+}
+.taal-title { color: #ffff00; font-size: 12px; font-weight: bold; }
+#taal-picker {
+  font-family: inherit;
+  font-size: 13px;
+  background: #00ffff;
+  border: 2px inset #ff00ff;
+  margin-top: 4px;
+  width: 100%;
+}
+.taal-note { color: #ff9900; font-size: 11px; font-style: italic; margin-top: 4px; min-height: 14px; }
+.pro-toggle { margin-top: 8px; width: 100%; }
+
+/* Professionele modus: alles geïnverteerd, "zakelijk". Erger dan ooit. */
+body.pro-mode { filter: invert(1) hue-rotate(180deg); }
+body.pro-mode .music-toolbox,
+body.pro-mode .montage { filter: invert(1) hue-rotate(180deg); }
+
+/* ------------- nieuwsbrief (zelfverwijzend) ------------- */
+.box-newsletter { background: #001a33; transform: rotate(-0.4deg); }
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+.newsletter-result { margin-top: 8px; color: #ff9900; font-size: 14px; min-height: 18px; }
+
 /* ------------- hoofdinhoud ------------- */
 .cell-main {
   padding: 12px;
