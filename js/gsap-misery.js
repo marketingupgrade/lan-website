@@ -8,8 +8,30 @@
   if (typeof gsap === "undefined") return;
   if (typeof ScrollTrigger !== "undefined") gsap.registerPlugin(ScrollTrigger);
 
-  // (De titel stond vroeger per letter te dobberen — constante trill,
-  //  dus eruit. De WordArt blijft gewoon scheef en lelijk staan.)
+  // ------------------------------------------------ de titel: elke letter zweeft zelf
+  // De WordArt-titel wordt per letter opgeknipt zodat elke letter
+  // onafhankelijk kan dobberen. Leesbaarheid was toch al opgegeven.
+  const title = document.querySelector(".wordart");
+  if (title) {
+    title.innerHTML = title.innerHTML
+      .split(/(<br\s*\/?>)/i)
+      .map((part) =>
+        /^<br/i.test(part)
+          ? part
+          : part.replace(/\S/g, '<span class="ga-letter" style="display:inline-block">$&</span>')
+      )
+      .join("");
+    gsap.to(".ga-letter", {
+      y: () => gsap.utils.random(-14, 14),
+      rotation: () => gsap.utils.random(-20, 20),
+      duration: 1.2,
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+      repeatRefresh: true,
+      stagger: { each: 0.08, from: "random" },
+    });
+  }
 
   // ------------------------------------------------ secondenblok: elastische dreun per tik
   const secsEl = document.getElementById("cd-secs");
@@ -24,8 +46,19 @@
     }).observe(secsEl, { childList: true });
   }
 
-  // (De foto's "ademden" vroeger eindeloos — ook constante trill, eruit.
-  //  Ze zakken nog wel scheef binnen tijdens het scrollen, hieronder.)
+  // ------------------------------------------------ foto's: ademen en langzaam scheefzakken
+  gsap.utils.toArray("#photo-grid img").forEach((img, i) => {
+    gsap.to(img, {
+      rotation: () => gsap.utils.random(-6, 6),
+      scale: () => gsap.utils.random(0.96, 1.05),
+      duration: gsap.utils.random(2, 4),
+      ease: "sine.inOut",
+      repeat: -1,
+      yoyo: true,
+      repeatRefresh: true,
+      delay: i * 0.1,
+    });
+  });
 
   // ------------------------------------------------ secties draaien binnen bij het scrollen
   if (typeof ScrollTrigger !== "undefined") {
@@ -42,8 +75,25 @@
     });
   }
 
-  // (De toeter-knop vluchtte hier apart; nu doen ÁLLE knoppen dat 1-2x
-  //  via js/horrible.js, dus deze losse versie is eruit.)
+  // ------------------------------------------------ de toeter-knop vlucht (soepel, dat wel)
+  const horn = document.getElementById("btn-horn");
+  if (horn) {
+    let fled = 0;
+    horn.addEventListener("mouseenter", () => {
+      if (fled >= 3) return; // daarna heeft hij vrede met zijn lot
+      fled++;
+      gsap.to(horn, {
+        x: gsap.utils.random(-120, 120),
+        y: gsap.utils.random(-40, 40),
+        rotation: gsap.utils.random(-25, 25),
+        duration: 0.35,
+        ease: "power3.out",
+        onComplete: fled >= 3
+          ? () => gsap.to(horn, { x: 0, y: 0, rotation: 0, duration: 0.6, ease: "elastic.out(1,0.4)" })
+          : undefined,
+      });
+    });
+  }
 
   // ------------------------------------------------ popup: elastische binnenkomst
   const popup = document.getElementById("popup-ad");

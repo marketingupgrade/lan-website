@@ -106,6 +106,7 @@ body {
   -webkit-text-stroke: 2px #ffffff;
   text-shadow: 6px 6px 0 rgba(0,0,0,0.6);
   transform: perspective(300px) rotateX(14deg) skewX(-4deg);
+  animation: wobble 2.2s ease-in-out infinite;
 }
 @keyframes wobble {
   0%, 100% { transform: perspective(300px) rotateX(14deg) skewX(-4deg) scale(1); }
@@ -1203,13 +1204,20 @@ body.pro-mode .montage { filter: invert(1) hue-rotate(180deg); }
   to { opacity: 0; transform: translateY(26px) rotate(180deg) scale(0.3); }
 }
 
-/* ------------- EPISCHE MODUS: kleur-chaos, geen constante trill ------------- */
-/* (ooit "epic-spin" genoemd; het is altijd al een kleur-hue-cyclus geweest,
-   geen fysieke tril. De trillende shake/wobble zijn er bewust uit.) */
-body.epic-mode { animation: epic-hue 9s linear infinite; }
-@keyframes epic-hue {
+/* ------------- EPISCHE MODUS: alles nog erger ------------- */
+body.epic-mode { animation: epic-spin 9s linear infinite; }
+@keyframes epic-spin {
   0%   { filter: hue-rotate(0deg); }
   100% { filter: hue-rotate(360deg); }
+}
+body.epic-mode .content-box { animation: shake 0.25s linear infinite; }
+body.epic-mode .wordart { animation: wobble 0.4s ease-in-out infinite; }
+@keyframes shake {
+  0%   { transform: translate(1px, 1px) rotate(0.5deg); }
+  25%  { transform: translate(-1px, 2px) rotate(-0.7deg); }
+  50%  { transform: translate(2px, -1px) rotate(0.9deg); }
+  75%  { transform: translate(-2px, -2px) rotate(-0.5deg); }
+  100% { transform: translate(1px, 1px) rotate(0.5deg); }
 }
 
 /* mobiel: de tabel-layout capituleert */
@@ -1218,148 +1226,4 @@ body.epic-mode { animation: epic-hue 9s linear infinite; }
     display: block;
     width: 100% !important;
   }
-}
-
-/* ======================================================================
-   NOG MEER HORROR — KABELTJE de assistent, kopieersabotage-toast,
-   de liegende "terug naar boven"-knop. (js/horrible.js)
-   ====================================================================== */
-
-/* ---- KABELTJE™, de LAN-assistent (hoek linksonder) ---- */
-.lan-assistant {
-  position: fixed;
-  left: 16px;
-  bottom: 72px; /* boven de cookiebalk, zodat de knoppen klikbaar blijven */
-  z-index: 1550;
-  width: 260px;
-  max-width: calc(100vw - 32px);
-  font-family: "Comic Sans MS", "Comic Sans", cursive;
-  filter: drop-shadow(3px 3px 0 #000);
-}
-.lan-assistant.hidden { display: none; }
-.lan-assistant-bubble {
-  background: #fffbe6;
-  color: #111;
-  border: 3px solid #000;
-  border-radius: 14px;
-  padding: 10px 12px 12px;
-  position: relative;
-  font-size: 0.86rem;
-  line-height: 1.3;
-}
-.lan-assistant-bubble::after {
-  content: "";
-  position: absolute;
-  left: 34px;
-  bottom: -14px;
-  border: 8px solid transparent;
-  border-top-color: #000;
-}
-.lan-assistant-name {
-  font-weight: bold;
-  color: #d10084;
-  display: block;
-  margin-bottom: 4px;
-  font-size: 0.78rem;
-}
-.lan-assistant-tip { display: block; min-height: 2.4em; }
-.lan-assistant-actions {
-  display: flex;
-  gap: 6px;
-  margin-top: 8px;
-}
-.lan-assistant-actions button {
-  flex: 1;
-  font-family: inherit;
-  font-size: 0.72rem;
-  padding: 4px 6px;
-  border: 2px solid #000;
-  border-radius: 8px;
-  background: #00e0ff;
-  cursor: pointer;
-  font-weight: bold;
-}
-.lan-assistant-actions button.a-close { background: #ff5db1; }
-.lan-assistant-actions button:active { transform: translate(1px, 1px); }
-.lan-assistant-mascot {
-  font-size: 2.6rem;
-  line-height: 1;
-  margin-top: -4px;
-  display: inline-block;
-  animation: kabeltje-bob 1.6s ease-in-out infinite;
-}
-@keyframes kabeltje-bob {
-  0%, 100% { transform: translateY(0) rotate(-6deg); }
-  50%      { transform: translateY(-5px) rotate(6deg); }
-}
-.lan-assistant.arriving { animation: kabeltje-slide 0.5s ease-out; }
-@keyframes kabeltje-slide {
-  from { transform: translateX(-120%); }
-  to   { transform: translateX(0); }
-}
-
-/* ---- de liegende "terug naar boven"-knop (bovenaan, uiteraard) ---- */
-.to-top-liar {
-  position: fixed;
-  left: 16px;
-  top: 92px;
-  z-index: 1300;
-  font-family: "Comic Sans MS", cursive;
-  font-weight: bold;
-  font-size: 0.8rem;
-  padding: 8px 12px;
-  background: #ffe600;
-  color: #000;
-  border: 3px solid #000;
-  border-radius: 10px;
-  cursor: pointer;
-  box-shadow: 3px 3px 0 #000;
-  transform: translateX(-140%);
-  transition: transform 0.35s cubic-bezier(.2,1.4,.4,1);
-}
-.to-top-liar.visible { transform: translateX(0); }
-.to-top-liar:active { box-shadow: 1px 1px 0 #000; }
-
-/* ---- toast (kopieersabotage + diverse leugens) ---- */
-.hb-toast-wrap {
-  position: fixed;
-  top: 12px;
-  right: 12px;
-  z-index: 2500;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-width: min(320px, calc(100vw - 24px));
-  pointer-events: none;
-}
-.hb-toast {
-  background: #111;
-  color: #00ff6a;
-  border: 2px solid #00ff6a;
-  border-radius: 4px;
-  padding: 8px 10px;
-  font-family: "Courier New", monospace;
-  font-size: 0.78rem;
-  box-shadow: 2px 2px 0 rgba(0,0,0,0.6);
-  animation: hb-toast-in 0.3s ease-out;
-}
-.hb-toast.leaving { animation: hb-toast-out 0.4s ease-in forwards; }
-@keyframes hb-toast-in  { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-@keyframes hb-toast-out { to   { transform: translateX(120%); opacity: 0; } }
-
-/* pro-mode: her-inverteren zodat de grap klopt (net als toolbox/montage) */
-body.pro-mode .lan-assistant,
-body.pro-mode .to-top-liar,
-body.pro-mode .hb-toast-wrap { filter: invert(1) hue-rotate(180deg); }
-
-@media (prefers-reduced-motion: reduce) {
-  .lan-assistant-mascot,
-  .lan-assistant.arriving { animation: none; }
-  .to-top-liar { transition: none; }
-  .hb-toast { animation: none; }
-}
-
-@media (max-width: 760px) {
-  .lan-assistant { width: 220px; }
-  .to-top-liar { top: auto; bottom: 72px; }
 }
