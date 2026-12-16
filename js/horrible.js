@@ -266,13 +266,17 @@
       tx = Math.max(pad - r.left, Math.min(window.innerWidth - pad - r.right, tx));
       ty = Math.max(pad - r.top, Math.min(window.innerHeight - pad - r.bottom, ty));
 
-      btn.style.transition = "transform 0.2s ease";
+      // snappy wegschieten: kort en scherp
+      btn.style.transition = "transform 0.12s cubic-bezier(.2,.85,.3,1)";
       btn.style.transform = `translate(${tx}px, ${ty}px)`;
       beep(360 + st.count * 60);
 
       if (st.count >= st.limit) {
-        // laatste keer: netjes terug naar de oorspronkelijke plek, en stilstaan
-        setTimeout(() => { btn.style.transform = ""; }, 240);
+        // laatste keer: elastisch terugveren (één bounce-overshoot) en stilstaan
+        setTimeout(() => {
+          btn.style.transition = "transform 0.5s cubic-bezier(.34,1.56,.64,1)";
+          btn.style.transform = "";
+        }, 200);
       }
     });
   }
