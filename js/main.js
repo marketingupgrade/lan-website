@@ -464,15 +464,8 @@ function spendPopup() {
 // ---------------------------------------------------------------- popup "advertentie"
 // De sluitknop ontwijkt je cursor twee keer. Daarna mag het. Genade bestaat.
 setTimeout(() => { if (spendPopup()) $("popup-ad").classList.remove("hidden"); }, 4000);
-let closeDodges = 0;
-$("popup-close").addEventListener("mouseenter", () => {
-  if (closeDodges < 2) {
-    closeDodges++;
-    const ad = $("popup-ad");
-    ad.style.top = 10 + Math.random() * 60 + "%";
-    ad.style.left = 20 + Math.random() * 60 + "%";
-  }
-});
+// (de sluitknop ontweek vroeger hier apart; nu dodgen ÁLLE knoppen 1-2x
+//  via js/horrible.js, inclusief deze.)
 $("popup-close").addEventListener("click", () => $("popup-ad").classList.add("hidden"));
 $("popup-claim").addEventListener("click", () => {
   $("popup-ad").querySelector(".popup-body").innerHTML =
@@ -589,17 +582,8 @@ setInterval(() => {
   }
 }, 20000);
 
-// De knoppen wisselen van plaats zodra je de submit nadert (max 3x, we zijn geen monsters).
-let swapCount = 0;
-$("btn-submit").addEventListener("mouseenter", () => {
-  if (swapCount < 3) {
-    swapCount++;
-    const row = $("btn-submit").parentElement;
-    row.insertBefore($("btn-cancel"), $("btn-submit"));
-    if (swapCount === 3)
-      $("signup-result").textContent = "oké, de knoppen blijven nu staan. beloofd.";
-  }
-});
+// (De submit/annuleer-knoppen wisselden hier van plaats; nu dodgen álle
+//  knoppen 1-2x via js/horrible.js, dus deze aparte wissel is eruit.)
 
 $("btn-cancel").addEventListener("click", () => {
   builtName = "";

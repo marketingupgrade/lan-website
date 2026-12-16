@@ -222,4 +222,58 @@
       ticking = false;
     });
   }, { passive: true });
+
+  // ================================================================
+  // ALLE KNOPPEN DODGEN — elke <button> ontwijkt je cursor 1 of 2 keer
+  // (willekeurig per knop) en gaat daarna braaf op z'n plek staan, zodat
+  // je 'm alsnog kunt indrukken. Alleen op apparaten met een echte
+  // cursor; op touch (geen hover) krijgen knoppen gewoon genade.
+  // ================================================================
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Knoppen met een eigen transform-grap laten we met rust (anders botst het):
+  //  #mt-knob draait, .to-top-liar schuift in/uit beeld.
+  const dodgeSkip = (b) => b.id === "mt-knob" || b.classList.contains("to-top-liar");
+
+  if (canHover && !reduce) {
+    const dodgeState = new WeakMap();
+
+    document.addEventListener("pointerover", (e) => {
+      const btn = e.target.closest && e.target.closest("button");
+      if (!btn || dodgeSkip(btn)) return;
+
+      let st = dodgeState.get(btn);
+      if (!st) {
+        st = { count: 0, limit: 1 + Math.floor(Math.random() * 2), last: 0 };
+        dodgeState.set(btn, st);
+      }
+      if (st.count >= st.limit) return;          // klaar: knop staat stil en is klikbaar
+      const now = performance.now();
+      if (now - st.last < 350) return;           // kleine cooldown tegen meervoudig vuren
+      st.last = now;
+      st.count++;
+
+      const r = btn.getBoundingClientRect();
+      let dx = (r.left + r.width / 2) - e.clientX;
+      let dy = (r.top + r.height / 2) - e.clientY;
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) { dx = Math.random() - 0.5; dy = Math.random() - 0.5; }
+      const len = Math.hypot(dx, dy) || 1;
+      const dist = 70 + Math.random() * 55;
+      let tx = (dx / len) * dist;
+      let ty = (dy / len) * dist;
+      // binnen beeld houden
+      const pad = 6;
+      tx = Math.max(pad - r.left, Math.min(window.innerWidth - pad - r.right, tx));
+      ty = Math.max(pad - r.top, Math.min(window.innerHeight - pad - r.bottom, ty));
+
+      btn.style.transition = "transform 0.2s ease";
+      btn.style.transform = `translate(${tx}px, ${ty}px)`;
+      beep(360 + st.count * 60);
+
+      if (st.count >= st.limit) {
+        // laatste keer: netjes terug naar de oorspronkelijke plek, en stilstaan
+        setTimeout(() => { btn.style.transform = ""; }, 240);
+      }
+    });
+  }
 })();

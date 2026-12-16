@@ -106,7 +106,6 @@ body {
   -webkit-text-stroke: 2px #ffffff;
   text-shadow: 6px 6px 0 rgba(0,0,0,0.6);
   transform: perspective(300px) rotateX(14deg) skewX(-4deg);
-  animation: wobble 2.2s ease-in-out infinite;
 }
 @keyframes wobble {
   0%, 100% { transform: perspective(300px) rotateX(14deg) skewX(-4deg) scale(1); }
@@ -1204,20 +1203,13 @@ body.pro-mode .montage { filter: invert(1) hue-rotate(180deg); }
   to { opacity: 0; transform: translateY(26px) rotate(180deg) scale(0.3); }
 }
 
-/* ------------- EPISCHE MODUS: alles nog erger ------------- */
-body.epic-mode { animation: epic-spin 9s linear infinite; }
-@keyframes epic-spin {
+/* ------------- EPISCHE MODUS: kleur-chaos, geen constante trill ------------- */
+/* (ooit "epic-spin" genoemd; het is altijd al een kleur-hue-cyclus geweest,
+   geen fysieke tril. De trillende shake/wobble zijn er bewust uit.) */
+body.epic-mode { animation: epic-hue 9s linear infinite; }
+@keyframes epic-hue {
   0%   { filter: hue-rotate(0deg); }
   100% { filter: hue-rotate(360deg); }
-}
-body.epic-mode .content-box { animation: shake 0.25s linear infinite; }
-body.epic-mode .wordart { animation: wobble 0.4s ease-in-out infinite; }
-@keyframes shake {
-  0%   { transform: translate(1px, 1px) rotate(0.5deg); }
-  25%  { transform: translate(-1px, 2px) rotate(-0.7deg); }
-  50%  { transform: translate(2px, -1px) rotate(0.9deg); }
-  75%  { transform: translate(-2px, -2px) rotate(-0.5deg); }
-  100% { transform: translate(1px, 1px) rotate(0.5deg); }
 }
 
 /* mobiel: de tabel-layout capituleert */
