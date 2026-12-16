@@ -40,7 +40,7 @@ $("countdown-date").textContent =
   }) +
   " om " +
   getLanDates().start.toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" }) +
-  " t/m 30 december (zoals ALTIJD, want de LAN is ALTIJD van 28 t/m 30 december) ☜";
+  " t/m 30 december (zoals ALTIJD, want de LAN is ALTIJD van 27 t/m 30 december) ☜";
 
 let lanTimeStarted = false;
 function itIsLanTime() {
@@ -257,7 +257,7 @@ const MONTAGE_CAPTIONS = [
   "ÉÉN HUIS. ZES HELDEN. NUL SLAAP.",
   "DE PING WAS LAAG. DE INZET WAS HOOG.",
   "SOMMIGE LEGENDES DRAGEN CAPES. DEZE DRAGEN KOPTELEFOONS.",
-  "28 DECEMBER. ELK JAAR. VOOR ALTIJD.",
+  "27 DECEMBER. ELK JAAR. VOOR ALTIJD.",
   "ER WERD GELACHEN. ER WERD VERLOREN. ER WERD GERAGEQUIT.",
   "DE KOELKAST HEEFT ALLES GEZIEN.",
   "BROEDERS IN DE STRIJD. VIJANDEN IN DE GAME.",
@@ -298,7 +298,7 @@ function updateVhsClock() {
   const now = new Date();
   // het jaar is uiteraard 1987. de rest van de klok loopt gewoon echt.
   $("vhs-timestamp").textContent =
-    `28.12.1987 ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+    `27.12.1987 ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 }
 
 function startMontage(startIdx = 0) {

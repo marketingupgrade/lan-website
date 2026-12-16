@@ -2,14 +2,14 @@
 // CONFIGURATIE — het enige bestand dat je hoeft aan te passen
 // =====================================================================
 
-// De LAN is ALTIJD van 28 t/m 30 december. Traditie is traditie.
+// De LAN is ALTIJD van 27 t/m 30 december. Traditie is traditie.
 const LAN_MONTH = 11; // december (maanden zijn 0-gebaseerd, vraag niet waarom)
-const LAN_DAY = 28;
-const LAN_START_HOUR = 18; // starttijd op de 28e, pas aan naar wens
+const LAN_DAY = 27;
+const LAN_START_HOUR = 18; // starttijd op de 27e, pas aan naar wens
 const LAN_END_DAY = 30;    // t/m de 30e (de site feest tot middernacht)
 
 // Berekent automatisch de eerstvolgende editie.
-// Tijdens de LAN zelf (28e t/m einde 30e) blijft het gewoon JA.
+// Tijdens de LAN zelf (27e t/m einde 30e) blijft het gewoon JA.
 function getLanDates() {
   const now = new Date();
   let start = new Date(now.getFullYear(), LAN_MONTH, LAN_DAY, LAN_START_HOUR, 0);
