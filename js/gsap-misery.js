@@ -126,16 +126,14 @@
     );
   }, 15000);
 
-  // ------------------------------------------------ epische modus: gsap doet er een schep bovenop
+  // ------------------------------------------------ maak het erger: één klap per klik, daarna weer rust
   const epicBtn = document.getElementById("btn-epic");
   if (epicBtn) {
     epicBtn.addEventListener("click", () => {
-      if (!document.body.classList.contains("epic-mode")) return;
       gsap.fromTo(".content-box",
         { scale: 0.9 },
         {
           scale: 1,
-          rotation: () => gsap.utils.random(-3, 3),
           duration: 0.5,
           ease: "elastic.out(1.2, 0.2)",
           stagger: { each: 0.05, from: "random" },

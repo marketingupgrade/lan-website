@@ -228,7 +228,7 @@ body {
 .badge-1 { background: #ff0000; color: #fff; }
 .badge-2 { background: #ffff00; color: #000; transform: rotate(5deg); }
 
-/* ------------- taalkiezer + professionele modus ------------- */
+/* ------------- taalkiezer ------------- */
 .taal-box {
   margin: 12px 0;
   padding: 6px;
@@ -245,12 +245,6 @@ body {
   width: 100%;
 }
 .taal-note { color: #ff9900; font-size: 11px; font-style: italic; margin-top: 4px; min-height: 14px; }
-.pro-toggle { margin-top: 8px; width: 100%; }
-
-/* Professionele modus: alles geïnverteerd, "zakelijk". Erger dan ooit. */
-body.pro-mode { filter: invert(1) hue-rotate(180deg); }
-body.pro-mode .music-toolbox,
-body.pro-mode .montage { filter: invert(1) hue-rotate(180deg); }
 
 /* ------------- nieuwsbrief (zelfverwijzend) ------------- */
 .box-newsletter { background: #001a33; transform: rotate(-0.4deg); }
@@ -388,7 +382,7 @@ body.pro-mode .montage { filter: invert(1) hue-rotate(180deg); }
   cursor: pointer;
   text-shadow: 1px 1px 0 #fff;
 }
-.btn:hover { filter: invert(1); }
+.btn:hover { filter: brightness(1.2); }
 .btn:active { border-style: inset; transform: translateY(2px); }
 .btn-horn { background: linear-gradient(#ff0000, #660000); color: #ffff00; }
 .btn-epic { background: linear-gradient(#ff00ff, #4b0082); color: #00ff00; animation: rainbow 1s linear infinite; }
@@ -1204,14 +1198,10 @@ body.pro-mode .montage { filter: invert(1) hue-rotate(180deg); }
   to { opacity: 0; transform: translateY(26px) rotate(180deg) scale(0.3); }
 }
 
-/* ------------- EPISCHE MODUS: alles nog erger ------------- */
-body.epic-mode { animation: epic-spin 9s linear infinite; }
-@keyframes epic-spin {
-  0%   { filter: hue-rotate(0deg); }
-  100% { filter: hue-rotate(360deg); }
-}
-body.epic-mode .content-box { animation: shake 0.25s linear infinite; }
-body.epic-mode .wordart { animation: wobble 0.4s ease-in-out infinite; }
+/* LET OP: zet nooit een filter of transform op <body>. Dan plakken alle
+   position:fixed-elementen (zoals DE MONTAGE) niet meer aan het scherm. */
+
+/* kort schudden van de shuffle-knop, alleen na een klik */
 @keyframes shake {
   0%   { transform: translate(1px, 1px) rotate(0.5deg); }
   25%  { transform: translate(-1px, 2px) rotate(-0.7deg); }

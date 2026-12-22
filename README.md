@@ -12,7 +12,7 @@ Features:
 
 - ⏳ Live countdown naar de grote dag (antwoord verandert vanzelf in **JA!!!**)
 - 📊 Wetenschappelijk verantwoorde statistieken (pizza's, energiedrankjes, kabelspaghetti)
-- 🔥 De Hype-O-Meter™ (persistent via localStorage, op 100% wordt alles erger)
+- 🔥 De Hype-O-Meter™ (persistent via localStorage)
 - 🎺 De Toeter des Oordeels (WebAudio, geen geluidsbestanden nodig)
 - 📝 Een aanmeldformulier geïnspireerd op [User Inyerface](https://userinyerface.com/)
   en [BadUI](https://goulartnogueira.github.io/BadUI/): naam kiezen via dropdown,
@@ -27,7 +27,6 @@ Features:
   → `GAMES`): je stem gaat naar het spel waar het rad op landt, niet waar je
   op klikte. Tellingen in localStorage, weergegeven in Romeinse cijfers.
 - 🌍 Taalkiezer: Nederlands / Vlaams / Duits / Nederlands (premium) — allemaal identiek
-- 💼 Professionele modus: inverteert de hele site tot iets "zakelijks" (= erger)
 - 📬 Nieuwsbrief die je inschrijft voor de countdown die je al ziet
 - 🍪 Cookie banner met dubbele ontkenningen (verkeerde knop = banner op z'n kop)
 

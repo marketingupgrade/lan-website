@@ -49,7 +49,6 @@ function itIsLanTime() {
   $("the-answer").textContent = "JA!!!";
   $("answer-sub").textContent = "EINDELIJK. START DE MACHINES.";
   $("lan-time-overlay").classList.remove("hidden");
-  document.body.classList.add("epic-mode");
   ["cd-days", "cd-hours", "cd-mins", "cd-secs"].forEach((id) => ($(id).textContent = "0"));
   // overlay wegklikken mag, het feest blijft
   $("lan-time-overlay").addEventListener("click", () =>
@@ -124,7 +123,6 @@ function renderHype() {
   $("hype-pct").textContent = pct + "%";
   const status = HYPE_STATUSES.filter(([min]) => pct >= min).pop();
   $("hype-status").textContent = status[1];
-  if (pct >= 100) document.body.classList.add("epic-mode");
 }
 renderHype();
 
@@ -187,9 +185,9 @@ $("btn-horn").addEventListener("click", () => {
   }
 });
 
-// ---------------------------------------------------------------- epische modus
+// ---------------------------------------------------------------- maak het erger
+// Eén klap per klik (de rest doet gsap-misery.js). Niets blijft hangen.
 $("btn-epic").addEventListener("click", () => {
-  document.body.classList.toggle("epic-mode");
   blip(150);
 });
 
@@ -825,15 +823,6 @@ $("taal-picker").addEventListener("change", (e) => {
   blip(500);
 });
 
-// ---------------------------------------------------------------- professionele modus
-let proOn = false;
-$("pro-toggle").addEventListener("click", () => {
-  proOn = !proOn;
-  document.body.classList.toggle("pro-mode", proOn);
-  $("pro-toggle").innerHTML = `💼 PROFESSIONELE<br>MODUS: ${proOn ? "AAN" : "UIT"}`;
-  blip(proOn ? 220 : 440);
-});
-
 // ---------------------------------------------------------------- nieuwsbrief (zelfverwijzend)
 $("newsletter-form").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -857,7 +846,6 @@ document.addEventListener("keydown", (e) => {
   konamiPos = e.key === KONAMI[konamiPos] ? konamiPos + 1 : (e.key === KONAMI[0] ? 1 : 0);
   if (konamiPos === KONAMI.length) {
     konamiPos = 0;
-    document.body.classList.add("epic-mode");
     hype = 100;
     localStorage.setItem(HYPE_KEY, "100");
     renderHype();
