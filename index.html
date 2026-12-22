@@ -142,17 +142,19 @@
           <div class="chart-toolbar">
             <button type="button" class="btn btn-small" id="chart-remeasure">🔬 HERMEET DE DATA</button>
             <button type="button" class="btn btn-small" id="chart-shuffle-axes">🔀 HUSSEL DE ASSEN</button>
+            <button type="button" class="btn btn-small" id="chart-readable">👓 MAAK LEESBAAR</button>
             <select id="chart-sort" class="chart-select" aria-label="sorteer de grafiek">
               <option value="niks">sorteer op: niks</option>
-              <option value="kleur">sorteer op: kleur (willekeurig)</option>
+              <option value="kleur">sorteer op: kleur</option>
               <option value="gevoel">sorteer op: gevoel</option>
-              <option value="alfabet">sorteer op: alfabet (doet niks)</option>
+              <option value="alfabet">sorteer op: alfabet</option>
             </select>
           </div>
           <div class="chart-shell">
             <div id="games-parallel" class="games-parallel"></div>
             <div class="chart-loading" id="chart-loading">📡 data wordt gefabriceerd<span class="blink">...</span></div>
           </div>
+          <div class="chart-status" id="chart-status" aria-live="polite">klik op een lijn. of niet. het maakt de grafiek niet beter.</div>
           <div class="chart-legend-broken" id="chart-legend"></div>
           <div class="fine-print">bron: een onderbuikgevoel. de assen hebben verschillende eenheden, richtingen en bedoelingen. correlatie impliceert hier vooral verwarring. data wordt bij elke meting opnieuw verzonnen.</div>
         </div>

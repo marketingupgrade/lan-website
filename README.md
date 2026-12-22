@@ -26,6 +26,9 @@ Features:
 - 🎮 Spellen-stemmen via het **Rad van Bestuur** (kandidaten in `js/config.js`
   → `GAMES`): je stem gaat naar het spel waar het rad op landt, niet waar je
   op klikte. Tellingen in localStorage, weergegeven in Romeinse cijfers.
+- 📈 De Officiële Favoriete-Spellen-Grafiek: parallelle coördinaten met verzonnen
+  data. Elke meting ontdekt een extra as, de tooltip noemt het verkeerde spel,
+  de legenda klopt niet, en wie een lijn aanklikt vervangt dat spel door Kevin.
 - 🌍 Taalkiezer: Nederlands / Vlaams / Duits / Nederlands (premium) — allemaal identiek
 - 📬 Nieuwsbrief die je inschrijft voor de countdown die je al ziet
 - 🍪 Cookie banner met dubbele ontkenningen (verkeerde knop = banner op z'n kop)
