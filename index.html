@@ -137,6 +137,28 @@
           <div class="fine-print">uitslag is bindend, behalve als iemand op de avond zelf harder roept. stemmen worden opgeslagen in localStorage, dus alleen op dit apparaat, dus eigenlijk telt niks. net echt.</div>
         </div>
 
+        <!-- DE GROTE FAVORIETE-SPELLEN-GRAFIEK (volstrekt onleesbaar) -->
+        <div class="content-box box-chart">
+          <h2 class="section-title rainbow-text">📈 DE OFFICIËLE FAVORIETE-SPELLEN-GRAFIEK 📈</h2>
+          <p class="chart-intro">wetenschappelijk gemeten over <b id="chart-dims">7</b> dimensies. hoe hoger de lijn, hoe... ja. precies.</p>
+          <div class="chart-toolbar">
+            <button type="button" class="btn btn-small" id="chart-remeasure">🔬 HERMEET DE DATA</button>
+            <button type="button" class="btn btn-small" id="chart-shuffle-axes">🔀 HUSSEL DE ASSEN</button>
+            <select id="chart-sort" class="chart-select" aria-label="sorteer de grafiek">
+              <option value="niks">sorteer op: niks</option>
+              <option value="kleur">sorteer op: kleur (willekeurig)</option>
+              <option value="gevoel">sorteer op: gevoel</option>
+              <option value="alfabet">sorteer op: alfabet (doet niks)</option>
+            </select>
+          </div>
+          <div class="chart-shell">
+            <div id="games-parallel" class="games-parallel"></div>
+            <div class="chart-loading" id="chart-loading">📡 data wordt gefabriceerd<span class="blink">...</span></div>
+          </div>
+          <div class="chart-legend-broken" id="chart-legend"></div>
+          <div class="fine-print">bron: een onderbuikgevoel. de assen hebben verschillende eenheden, richtingen en bedoelingen. correlatie impliceert hier vooral verwarring. data wordt bij elke meting opnieuw verzonnen.</div>
+        </div>
+
         <!-- NIEUWSBRIEF (zelfverwijzend) -->
         <div class="content-box box-newsletter">
           <h2 class="section-title">📬 BLIJF OP DE HOOGTE 📬</h2>
@@ -405,5 +427,6 @@
   <script defer src="js/main.js"></script>
   <script defer src="js/gsap-misery.js"></script>
   <script defer src="js/scroll-gems.js"></script>
+  <script defer src="js/chart.js"></script>
 </body>
 </html>
